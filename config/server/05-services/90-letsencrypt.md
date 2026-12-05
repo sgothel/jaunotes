@@ -26,6 +26,7 @@ account = ACCOUNT_ID
 authenticator = webroot
 server = https://acme-v02.api.letsencrypt.org/directory
 key_type = ecdsa
+elliptic-curve = secp384r1
 [[webroot_map]]
 jogamp.org = /srv/www/jogamp.org
 mail.jogamp.org = /srv/www/jogamp.org
@@ -42,6 +43,13 @@ restart scripts into
 - `systemctl status certbot`
 - `/etc/letsencrypt/renewal/jogamp.org.conf`
 
+## Key Change
+To enforce key change, e.g. `secp256r1` to `secp384r1`,
+the `--elliptic-curve` argument must be passed on the command-line:
+- `certbot renew --elliptic-curve secp384r1 --new-key --force-renew -v`
+
+## Check Certificate
+- `openssl x509 -text -in live/jogamp.org/cert.pem`
 
 ## sendmail
 Edit files to adopt new ssl cert
