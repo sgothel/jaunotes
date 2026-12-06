@@ -52,9 +52,9 @@ global
     # Option B: Strong w/ P-384/P-512 usage: Government / NSS (CNSA 2.0-aligned)
     ssl-default-bind-ciphersuites    TLS_AES_256_GCM_SHA384:TLS_CHACHA20_POLY1305_SHA256
     ssl-default-server-ciphersuites  TLS_AES_256_GCM_SHA384:TLS_CHACHA20_POLY1305_SHA256
-    # openssl cipher provider: `openssl ecparam -list_curves`
-    ssl-default-bind-curves          secp384r1:secp521r1:P-384:P-521
-    ssl-default-server-curves        secp384r1:secp521r1:P-384:P-521
+    # openssl cipher provider: `openssl ecparam -list_curves` (SecP384r1MLKEM768 not yet supported)
+    ssl-default-bind-curves          secp384r1:secp521r1:SecP256r1MLKEM768:P-384:P-521
+    ssl-default-server-curves        secp384r1:secp521r1:SecP256r1MLKEM768:P-384:P-521
     # haproxy cipher provider:
     #   ssl-default-bind-curves      SecP384r1MLKEM1024
     #   ssl-default-server-curves    SecP384r1MLKEM1024
