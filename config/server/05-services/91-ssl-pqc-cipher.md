@@ -1,7 +1,12 @@
 # Post-Quantum-Cryptography (PQC)
 
 PQC (post-quantum-cipher) hardening
-for SSL using elliptic curve cryptography, i.e. key-sizes > 256.
+for SSL using elliptic curve cryptography w/ key-sizes >= 384
+to exchange the symmetric-key of at least 256 bits.
+
+P-384, e.g. ECDH `secp384r1` is considered equivalent to RSA ~7680 bits,
+see [ssllabs](https://www.ssllabs.com).
+
 To utilize at least P-384, the server certificate should also 
 use at least 384 bits, see our [Let's Encrypt Configuration](90-letsencrypt.md).
 
