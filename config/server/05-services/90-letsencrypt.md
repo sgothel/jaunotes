@@ -33,9 +33,8 @@ mail.jogamp.org = /srv/www/jogamp.org
 www.jogamp.org = /srv/www/jogamp.org
 ```
 ### Renewal Hooks
-Install 'haproxy`, `apache`, `dovecot` and `sendmail`
-restart scripts into
-`etc/letsencrypt/renewal-hooks/deploy/`.
+Install `haproxy`, `apache`, `dovecot` and `sendmail`
+restart-scripts into `etc/letsencrypt/renewal-hooks/deploy/`.
 
 ## Test
 - `certbot certificates`
