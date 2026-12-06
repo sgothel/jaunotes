@@ -44,8 +44,8 @@ restart-scripts into `etc/letsencrypt/renewal-hooks/deploy/`.
 
 ## Key Change
 To enforce key change, e.g. `secp256r1` to `secp384r1`,
-the `--elliptic-curve` argument must be passed on the command-line:
-- `certbot renew --elliptic-curve secp384r1 --new-key --force-renew -v`
+the `--key-type` (if you were on RSA) and `--elliptic-curve` argument must be passed on the command-line:
+- `certbot renew --key-type ecdsa --elliptic-curve secp384r1 --new-key --force-renew -v`
 
 ## Check Certificate
 - `openssl x509 -text -in live/jogamp.org/cert.pem`
